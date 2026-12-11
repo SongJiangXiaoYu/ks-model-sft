@@ -1,0 +1,41 @@
+# 视觉模型 (Qwen3-VL-2B-Instruct) QLoRA 微调配置。
+# template 必须用 qwen3_vl, 配成 qwen3 会训出垃圾输出。
+# 本机只有 8GB 显存: 视觉塔与多模态投影器必须冻结, 并限制图像分辨率。
+model_name_or_path: models/Qwen3-VL-2B-Instruct
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+quantization_bit: 4
+
+freeze_vision_tower: true
+freeze_multi_modal_projector: true
+image_max_pixels: 501760
+image_min_pixels: 200704
+
+dataset: hok_qa
+dataset_dir: data/dataset
+template: qwen3_vl
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 2
+
+output_dir: models/hok-vision-lora
+logging_steps: 10
+save_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 1.0e-4
+num_train_epochs: 2
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+gradient_checkpointing: true
+flash_attn: auto
+
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05

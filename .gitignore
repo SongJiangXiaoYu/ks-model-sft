@@ -1,0 +1,26 @@
+models/
+data/raw/
+data/frames/
+data/aligned/
+data/qa_raw.jsonl
+data/dataset/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+*.gguf
+*.safetensors
+
+# llama.cpp 工具链(转换器/量化器/gguf-py), 只在本机用, 不进版本库。
+third_party/
+
+# publish-safe additions
+.env
+.env.*
+!.env.example
+*.log
+secrets/
+*.key
+*.pem
+.DS_Store
+Thumbs.db

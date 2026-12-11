@@ -1,0 +1,35 @@
+# 文本模型 (Qwen3-4B-Base) QLoRA 微调配置。
+# template 必须与模型匹配: Qwen3 系列用 qwen3, 配错会训出垃圾输出。
+model_name_or_path: models/Qwen3-4B-Base
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+quantization_bit: 4
+
+dataset: hok_qa
+dataset_dir: data/dataset
+template: qwen3
+cutoff_len: 2048
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+output_dir: models/hok-text-lora
+logging_steps: 10
+save_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 1.0e-4
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+gradient_checkpointing: true
+flash_attn: auto
+
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
