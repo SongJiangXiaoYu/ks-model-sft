@@ -38,3 +38,15 @@ C:/Python311/python.exe scripts/verify_ks_integration.py --probe    # 真打一�
 - 显存 8GB（8188 MiB），训练前必须关闭 Chrome/Edge/LDPlayer/Word/微信
 - ffmpeg 必须用 KS 自带版本，见 hok.config.FFMPEG_DIR
 - 删除文件用 mavis-trash.cmd，禁止 Remove-Item
+
+---
+
+## 关于本仓库
+
+本仓库是**个人独立开发**项目的公开发布版本（作者：张越，GitHub：@SongJiangXiaoYu）。
+
+发布版本相对本地开发仓做了收敛，便于他人复现与审阅：剔除模型权重、原始数据集、依赖与构建产物、
+本机绝对路径与任何凭据私钥；不保留历史提交，仅提供当前可验证快照。
+
+- 产品主页：https://a8chcdl4jka39.space.mcode.cn
+- 许可证：MIT（见 [LICENSE](LICENSE)）
